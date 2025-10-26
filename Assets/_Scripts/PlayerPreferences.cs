@@ -1,0 +1,245 @@
+using UnityEngine;
+using System.IO;
+
+public class PlayerPreferences : MonoBehaviour
+{
+    private static PlayerPreferences instance;
+    public static PlayerPreferences Instance
+    {
+        get
+        {
+            if (instance == null)
+            {
+                GameObject go = new GameObject("PlayerPreferences");
+                instance = go.AddComponent<PlayerPreferences>();
+                DontDestroyOnLoad(go);
+                instance.Initialize();
+            }
+            return instance;
+        }
+    }
+
+    [System.Serializable]
+    public class PreferencesData
+    {
+        // Audio
+        public float masterVolume = 1f;
+        public float sfxVolume = 1f;
+        public float musicVolume = 1f;
+
+        // Controls
+        public float mouseSensitivity = 1f;
+        public bool invertY = false;
+
+        // Graphics
+        public bool fullscreen = true;
+        public int resolutionWidth = 1920;
+        public int resolutionHeight = 1080;
+        public int qualityLevel = 2;
+
+        // Game Progress
+        public int highScore = 0;
+        public int levelsUnlocked = 1;
+        public string lastPlayedLevel = "";
+    }
+
+    private PreferencesData data;
+    private string savePath;
+
+    public PreferencesData Data => data;
+
+    private void Awake()
+    {
+        if (instance == null)
+        {
+            instance = this;
+            DontDestroyOnLoad(gameObject);
+            Initialize();
+        }
+        else if (instance != this)
+        {
+            Destroy(gameObject);
+        }
+    }
+
+    private void Initialize()
+    {
+        string appDataPath = System.Environment.GetFolderPath(System.Environment.SpecialFolder.ApplicationData);
+        string gameFolderPath = Path.Combine(appDataPath, Application.companyName, Application.productName);
+
+        if (!Directory.Exists(gameFolderPath))
+        {
+            Directory.CreateDirectory(gameFolderPath);
+        }
+
+        savePath = Path.Combine(gameFolderPath, "preferences.json");
+        LoadPreferences();
+    }
+
+    public void LoadPreferences()
+    {
+        if (File.Exists(savePath))
+        {
+            try
+            {
+                string json = File.ReadAllText(savePath);
+                data = JsonUtility.FromJson<PreferencesData>(json);
+                ApplySettings();
+                Debug.Log($"Preferences loaded from: {savePath}");
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogError($"Failed to load preferences: {e.Message}");
+                CreateDefaultPreferences();
+            }
+        }
+        else
+        {
+            CreateDefaultPreferences();
+        }
+    }
+
+    public void SavePreferences()
+    {
+        try
+        {
+            string json = JsonUtility.ToJson(data, true);
+            File.WriteAllText(savePath, json);
+            Debug.Log($"Preferences saved to: {savePath}");
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogError($"Failed to save preferences: {e.Message}");
+        }
+    }
+
+    private void CreateDefaultPreferences()
+    {
+        data = new PreferencesData();
+        data.resolutionWidth = Screen.currentResolution.width;
+        data.resolutionHeight = Screen.currentResolution.height;
+        ApplySettings();
+        SavePreferences();
+        Debug.Log("Default preferences created");
+    }
+
+    private void ApplySettings()
+    {
+        AudioListener.volume = data.masterVolume;
+        QualitySettings.SetQualityLevel(data.qualityLevel, true);
+        Screen.SetResolution(data.resolutionWidth, data.resolutionHeight, data.fullscreen);
+    }
+
+    #region Audio Settings
+
+    public void SetMasterVolume(float volume)
+    {
+        data.masterVolume = Mathf.Clamp01(volume);
+        AudioListener.volume = data.masterVolume;
+        SavePreferences();
+    }
+
+    public void SetSFXVolume(float volume)
+    {
+        data.sfxVolume = Mathf.Clamp01(volume);
+        SavePreferences();
+    }
+
+    public void SetMusicVolume(float volume)
+    {
+        data.musicVolume = Mathf.Clamp01(volume);
+        SavePreferences();
+    }
+
+    #endregion
+
+    #region Control Settings
+
+    public void SetMouseSensitivity(float sensitivity)
+    {
+        data.mouseSensitivity = Mathf.Clamp(sensitivity, 0.1f, 5f);
+        SavePreferences();
+    }
+
+    public void SetInvertY(bool invert)
+    {
+        data.invertY = invert;
+        SavePreferences();
+    }
+
+    #endregion
+
+    #region Graphics Settings
+
+    public void SetFullscreen(bool fullscreen)
+    {
+        data.fullscreen = fullscreen;
+        Screen.fullScreen = fullscreen;
+        SavePreferences();
+    }
+
+    public void SetResolution(int width, int height)
+    {
+        data.resolutionWidth = width;
+        data.resolutionHeight = height;
+        Screen.SetResolution(width, height, data.fullscreen);
+        SavePreferences();
+    }
+
+    public void SetQualityLevel(int level)
+    {
+        data.qualityLevel = Mathf.Clamp(level, 0, QualitySettings.names.Length - 1);
+        QualitySettings.SetQualityLevel(data.qualityLevel, true);
+        SavePreferences();
+    }
+
+    #endregion
+
+    #region Game Progress
+
+    public void SetHighScore(int score)
+    {
+        if (score > data.highScore)
+        {
+            data.highScore = score;
+            SavePreferences();
+        }
+    }
+
+    public void UnlockLevel(int levelIndex)
+    {
+        if (levelIndex > data.levelsUnlocked)
+        {
+            data.levelsUnlocked = levelIndex;
+            SavePreferences();
+        }
+    }
+
+    public void SetLastPlayedLevel(string levelName)
+    {
+        data.lastPlayedLevel = levelName;
+        SavePreferences();
+    }
+
+    public bool IsLevelUnlocked(int levelIndex)
+    {
+        return levelIndex <= data.levelsUnlocked;
+    }
+
+    #endregion
+
+    public void ResetToDefaults()
+    {
+        CreateDefaultPreferences();
+        Debug.Log("Preferences reset to defaults");
+    }
+
+    public void DeleteSaveFile()
+    {
+        if (File.Exists(savePath))
+        {
+            File.Delete(savePath);
+            Debug.Log("Save file deleted");
+        }
+    }
+}
