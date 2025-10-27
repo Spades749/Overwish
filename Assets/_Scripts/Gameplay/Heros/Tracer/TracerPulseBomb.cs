@@ -19,7 +19,7 @@ public class TracerPulseBomb : HeroAbility
     [SerializeField] private AudioClip explosionSound;
 
     [Header("Ultimate Charge")]
-    [SerializeField] private float chargeRequired = 1500f;
+    [SerializeField] private float chargeRequired = 100f;
     private float currentCharge = 0f;
 
     // Properties pour le HUD
@@ -34,11 +34,20 @@ public class TracerPulseBomb : HeroAbility
 
     public override bool CanUse()
     {
+        Debug.Log($"Pulse Bomb CanUse() called - IsCharged: {IsCharged}, isActive: {isActive}, currentCharge: {currentCharge}/{chargeRequired}");
+
         bool canUse = IsCharged && !isActive;
 
-        if (!canUse && !IsCharged)
+        if (!canUse)
         {
-            Debug.Log($"Pulse Bomb not ready: {currentCharge}/{chargeRequired} ({ChargeProgress * 100f}%)");
+            if (!IsCharged)
+            {
+                Debug.LogWarning($"Pulse Bomb not charged! {currentCharge}/{chargeRequired} ({ChargeProgress * 100f}%)");
+            }
+            if (isActive)
+            {
+                Debug.LogWarning("Pulse Bomb already active!");
+            }
         }
 
         return canUse;
@@ -96,6 +105,7 @@ public class TracerPulseBomb : HeroAbility
         float oldCharge = currentCharge;
         currentCharge = Mathf.Min(currentCharge + amount, chargeRequired);
 
+        // Log seulement quand on atteint 100%
         if (oldCharge < chargeRequired && currentCharge >= chargeRequired)
         {
             Debug.Log("Pulse Bomb ready! Press Q to throw!");

@@ -111,10 +111,19 @@ public class TracerController : MonoBehaviour
             ability2Action.performed += ctx => ability2Pressed = true;
         }
 
-        var ultimateAction = playerMap.FindAction("Ultimate");
+        var ultimateAction = playerMap.FindAction("Ult");
         if (ultimateAction != null)
         {
-            ultimateAction.performed += ctx => ultimatePressed = true;
+            Debug.Log("Ult action FOUND! Setting up callback for Q");
+            ultimateAction.performed += ctx =>
+            {
+                Debug.Log("Ult action PERFORMED! Q was pressed!");
+                ultimatePressed = true;
+            };
+        }
+        else
+        {
+            Debug.LogError("Ult action NOT FOUND in Input Actions!");
         }
     }
 
@@ -200,8 +209,9 @@ public class TracerController : MonoBehaviour
         {
             Vector2 look = lookAction.ReadValue<Vector2>();
 
-            float mouseX = look.x * mouseSensitivity * 0.1f;
-            float mouseY = look.y * mouseSensitivity * 0.1f;
+            // Les valeurs sont déjà en delta pixels
+            float mouseX = look.x * mouseSensitivity;
+            float mouseY = look.y * mouseSensitivity;
 
             transform.Rotate(Vector3.up * mouseX);
 
@@ -251,10 +261,26 @@ public class TracerController : MonoBehaviour
 
         if (ultimatePressed && pulseBomb != null)
         {
-            if (pulseBomb.CanUse())
+            Debug.Log("Q pressed! ultimatePressed = true");
+
+            bool canUse = pulseBomb.CanUse();
+            Debug.Log($"pulseBomb.CanUse() = {canUse}");
+
+            if (canUse)
             {
+                Debug.Log("Calling pulseBomb.Use()");
                 pulseBomb.Use();
             }
+            else
+            {
+                Debug.LogWarning("Cannot use Pulse Bomb! (CanUse returned false)");
+            }
+
+            ultimatePressed = false;
+        }
+        else if (ultimatePressed)
+        {
+            Debug.LogError("Q pressed but pulseBomb is NULL!");
             ultimatePressed = false;
         }
     }

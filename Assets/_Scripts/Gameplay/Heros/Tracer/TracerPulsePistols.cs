@@ -151,7 +151,7 @@ public class TracerPulsePistols : HeroWeapon
 
     protected override void ExecuteFire()
     {
-       
+        
     }
 
     public void StartFiring()
@@ -216,6 +216,12 @@ public class TracerPulsePistols : HeroWeapon
         recoilTarget = Vector3.Lerp(recoilTarget, Vector3.zero, Time.deltaTime * 5f);
         currentRecoil = Vector3.Slerp(currentRecoil, recoilTarget, Time.deltaTime * 10f);
 
-        cameraRoot.localRotation = Quaternion.Euler(currentRecoil);
+        Vector3 currentEuler = cameraRoot.localEulerAngles;
+        float currentPitch = currentEuler.x;
+
+        if (currentPitch > 180f)
+            currentPitch -= 360f;
+
+        cameraRoot.localRotation = Quaternion.Euler(currentPitch + currentRecoil.x, currentRecoil.y, currentRecoil.z);
     }
 }
