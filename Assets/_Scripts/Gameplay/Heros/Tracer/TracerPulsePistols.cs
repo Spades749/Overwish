@@ -11,9 +11,14 @@ public class TracerPulsePistols : HeroWeapon
     [Header("Effects")]
     [SerializeField] private ParticleSystem muzzleFlash;
     [SerializeField] private GameObject impactEffectPrefab;
+    [SerializeField] private GameObject tracerBulletPrefab;
+    [SerializeField] private Transform leftMuzzle;
+    [SerializeField] private Transform rightMuzzle;
     [SerializeField] private AudioClip fireSound;
     [SerializeField] private AudioClip reloadSound;
     [SerializeField] private AudioSource audioSource;
+
+    private bool shootFromLeft = true;
 
     [Header("Camera")]
     [SerializeField] private Transform cameraRoot;
@@ -98,18 +103,43 @@ public class TracerPulsePistols : HeroWeapon
         if (mainCamera == null)
             return;
 
+        // Détermine le muzzle à utiliser (alterne entre gauche et droite)
+        Transform currentMuzzle = shootFromLeft ? leftMuzzle : rightMuzzle;
+        shootFromLeft = !shootFromLeft; // Alterne pour le prochain tir
+
+        // Si pas de muzzle assigné, utilise la position de la caméra
+        Vector3 muzzlePosition = currentMuzzle != null ? currentMuzzle.position : mainCamera.transform.position;
+
         Vector3 direction = mainCamera.transform.forward;
         direction = ApplySpread(direction);
 
         RaycastHit hit;
         Vector3 origin = mainCamera.transform.position;
+        Vector3 endPoint;
 
         if (Physics.Raycast(origin, direction, out hit, range))
         {
+            endPoint = hit.point;
             float distance = hit.distance;
             float damageFalloff = Mathf.Lerp(damageMax, damageMin, distance / range);
 
             OnBulletHit(hit, damageFalloff);
+        }
+        else
+        {
+            // Si pas de hit, la balle va jusqu'à la portée max
+            endPoint = origin + direction * range;
+        }
+
+        // NOUVEAU : Spawn le tracer visuel
+        if (tracerBulletPrefab != null)
+        {
+            GameObject tracerObj = Instantiate(tracerBulletPrefab, muzzlePosition, Quaternion.identity);
+            TracerBullet tracer = tracerObj.GetComponent<TracerBullet>();
+            if (tracer != null)
+            {
+                tracer.Initialize(muzzlePosition, endPoint);
+            }
         }
     }
 
