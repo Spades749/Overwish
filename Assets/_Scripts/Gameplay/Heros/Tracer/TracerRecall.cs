@@ -10,14 +10,13 @@ public class TracerRecall : HeroAbility
     [SerializeField] private RecallSystem recallSystem;
     [SerializeField] private TracerController tracerController;
     [SerializeField] private RecallVisualEffect visualEffect;
+    [SerializeField] private TracerPulsePistols weapon;
 
     [Header("Effects")]
     [SerializeField] private ParticleSystem recallEffect;
     [SerializeField] private AudioClip recallSound;
 
     private bool isRecalling = false;
-
-    // Property pour le HUD
     public float CooldownProgress => IsOnCooldown ? (1f - CooldownPercent) : 1f;
 
     private void Awake()
@@ -33,6 +32,9 @@ public class TracerRecall : HeroAbility
 
         if (visualEffect == null)
             visualEffect = FindObjectOfType<RecallVisualEffect>();
+
+        if (weapon == null)
+            weapon = GetComponentInChildren<TracerPulsePistols>();
     }
 
     public override bool CanUse()
@@ -69,10 +71,21 @@ public class TracerRecall : HeroAbility
 
         yield return new WaitForSeconds(0.35f);
 
+        ReloadWeaponCompletely();
+
         isRecalling = false;
         isActive = false;
 
         Debug.Log("Recall complete!");
+    }
+
+    private void ReloadWeaponCompletely()
+    {
+        if (weapon != null)
+        {
+            weapon.ForceFullReload();
+            Debug.Log("Tracer reloaded to full ammo (40) after Recall!");
+        }
     }
 
     private void PlayRecallEffect()

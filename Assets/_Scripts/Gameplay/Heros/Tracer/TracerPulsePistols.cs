@@ -11,24 +11,18 @@ public class TracerPulsePistols : HeroWeapon
     [Header("Effects")]
     [SerializeField] private ParticleSystem muzzleFlash;
     [SerializeField] private GameObject impactEffectPrefab;
-    [SerializeField] private GameObject tracerBulletPrefab;
-    [SerializeField] private Transform leftMuzzle;
-    [SerializeField] private Transform rightMuzzle;
     [SerializeField] private AudioClip fireSound;
     [SerializeField] private AudioClip reloadSound;
     [SerializeField] private AudioSource audioSource;
 
-    private bool shootFromLeft = true;
+    [Header("Feedback")]
+    [SerializeField] private float fireCameraShake = 0.02f;
+    [SerializeField] private float fireCameraShakeDuration = 0.05f;
 
     [Header("Camera")]
     [SerializeField] private Transform cameraRoot;
 
-    [Header("Recoil")]
-    [SerializeField] private float recoilAmount = 0.5f;
-
     private bool isFiring = false;
-    private Vector3 recoilTarget = Vector3.zero;
-    private Vector3 currentRecoil = Vector3.zero;
     private Camera mainCamera;
 
     public int CurrentAmmo => currentAmmo;
@@ -71,8 +65,6 @@ public class TracerPulsePistols : HeroWeapon
 
     private void Update()
     {
-        HandleRecoil();
-
         if (isFiring && CanFire())
         {
             Fire();
@@ -95,7 +87,11 @@ public class TracerPulsePistols : HeroWeapon
         InvokeOnWeaponFired();
 
         PlayFireEffects();
-        ApplyRecoil();
+
+        if (CameraShake.Instance != null)
+        {
+            CameraShake.Instance.Shake(fireCameraShakeDuration, fireCameraShake);
+        }
     }
 
     private void FireBullet()
@@ -103,43 +99,18 @@ public class TracerPulsePistols : HeroWeapon
         if (mainCamera == null)
             return;
 
-        // Détermine le muzzle à utiliser (alterne entre gauche et droite)
-        Transform currentMuzzle = shootFromLeft ? leftMuzzle : rightMuzzle;
-        shootFromLeft = !shootFromLeft; // Alterne pour le prochain tir
-
-        // Si pas de muzzle assigné, utilise la position de la caméra
-        Vector3 muzzlePosition = currentMuzzle != null ? currentMuzzle.position : mainCamera.transform.position;
-
         Vector3 direction = mainCamera.transform.forward;
         direction = ApplySpread(direction);
 
         RaycastHit hit;
         Vector3 origin = mainCamera.transform.position;
-        Vector3 endPoint;
 
         if (Physics.Raycast(origin, direction, out hit, range))
         {
-            endPoint = hit.point;
             float distance = hit.distance;
             float damageFalloff = Mathf.Lerp(damageMax, damageMin, distance / range);
 
             OnBulletHit(hit, damageFalloff);
-        }
-        else
-        {
-            // Si pas de hit, la balle va jusqu'à la portée max
-            endPoint = origin + direction * range;
-        }
-
-        // NOUVEAU : Spawn le tracer visuel
-        if (tracerBulletPrefab != null)
-        {
-            GameObject tracerObj = Instantiate(tracerBulletPrefab, muzzlePosition, Quaternion.identity);
-            TracerBullet tracer = tracerObj.GetComponent<TracerBullet>();
-            if (tracer != null)
-            {
-                tracer.Initialize(muzzlePosition, endPoint);
-            }
         }
     }
 
@@ -165,23 +136,35 @@ public class TracerPulsePistols : HeroWeapon
         {
             damageable.TakeDamage((int)damage);
 
+            if (HitmarkerManager.Instance != null)
+            {
+                HitmarkerManager.Instance.ShowHitmarker(HitmarkerManager.HitType.Normal);
+            }
+
             Transform root = transform.root;
             TracerPulseBomb pulseBomb = root.GetComponent<TracerPulseBomb>();
             if (pulseBomb != null)
             {
                 pulseBomb.AddCharge(damage);
-                Debug.Log($"Pulse Bomb charge: +{damage}, Total: {pulseBomb.ChargeProgress * 100f}%");
             }
-            else
+
+            if (damageable.IsDead())
             {
-                Debug.LogWarning("TracerPulseBomb not found on root!");
+                OnEnemyKilled();
             }
+        }
+    }
+
+    private void OnEnemyKilled()
+    {
+        if (TimeManager.Instance != null)
+        {
+            TimeManager.Instance.SlowMotion(0.2f, 0.5f);
         }
     }
 
     protected override void ExecuteFire()
     {
-        
     }
 
     public void StartFiring()
@@ -201,6 +184,11 @@ public class TracerPulsePistols : HeroWeapon
 
         isReloading = true;
         InvokeOnReloadStarted();
+
+        if (reloadSound != null && audioSource != null)
+        {
+            audioSource.PlayOneShot(reloadSound);
+        }
 
         Invoke(nameof(CompleteReload), reloadTime);
     }
@@ -227,31 +215,11 @@ public class TracerPulsePistols : HeroWeapon
         }
     }
 
-    private void ApplyRecoil()
+    public void ForceFullReload()
     {
-        if (cameraRoot == null)
-            return;
-
-        float recoilX = Random.Range(-recoilAmount, recoilAmount);
-        float recoilY = Random.Range(recoilAmount * 0.5f, recoilAmount);
-
-        recoilTarget += new Vector3(-recoilY, recoilX, 0);
-    }
-
-    private void HandleRecoil()
-    {
-        if (cameraRoot == null)
-            return;
-
-        recoilTarget = Vector3.Lerp(recoilTarget, Vector3.zero, Time.deltaTime * 5f);
-        currentRecoil = Vector3.Slerp(currentRecoil, recoilTarget, Time.deltaTime * 10f);
-
-        Vector3 currentEuler = cameraRoot.localEulerAngles;
-        float currentPitch = currentEuler.x;
-
-        if (currentPitch > 180f)
-            currentPitch -= 360f;
-
-        cameraRoot.localRotation = Quaternion.Euler(currentPitch + currentRecoil.x, currentRecoil.y, currentRecoil.z);
+        CancelInvoke(nameof(CompleteReload));
+        currentAmmo = maxAmmo;
+        isReloading = false;
+        InvokeOnAmmoChanged(currentAmmo, maxAmmo);
     }
 }

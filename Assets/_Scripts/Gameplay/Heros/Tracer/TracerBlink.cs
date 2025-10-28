@@ -72,11 +72,15 @@ public class TracerBlink : HeroAbility
 
     protected override void ExecuteAbility()
     {
+        if (blinkTrail != null)
+            blinkTrail.emitting = true;
+
         Vector3 blinkDirection = CalculateBlinkDirection();
         if (blinkDirection.magnitude < 0.1f)
             return;
 
         StartCoroutine(PerformBlink(blinkDirection));
+        StartCoroutine(DisableTrail());
     }
 
     private Vector3 CalculateBlinkDirection()
@@ -166,6 +170,13 @@ public class TracerBlink : HeroAbility
 
         isBlinking = false;
         isActive = false;
+    }
+
+    private IEnumerator DisableTrail()
+    {
+        yield return new WaitForSeconds(0.3f);
+        if (blinkTrail != null)
+            blinkTrail.emitting = false;
     }
 
     private Vector3 CalculateBlinkTarget(Vector3 start, Vector3 direction)

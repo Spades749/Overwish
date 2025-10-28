@@ -33,8 +33,8 @@ public class GameManager : MonoBehaviour, IDamageable
 
     #region Player Stats
     [Header("Player Stats")]
-    [SerializeField] private int maxHealth = 150;
-    [SerializeField] private int currentHealth = 150;
+    [SerializeField] private int maxHealth = 175;
+    [SerializeField] private int currentHealth = 175;
     [SerializeField] private int currentScore = 0;
 
     public int MaxHealth => maxHealth;
@@ -70,7 +70,7 @@ public class GameManager : MonoBehaviour, IDamageable
         {
             Instance = this;
             DontDestroyOnLoad(gameObject);
-            Debug.Log("GameManager initialized");
+            Debug.Log("GameManager initialized - Tracer HP: 175");
         }
         else
         {

@@ -4,6 +4,13 @@ using TMPro;
 
 public class TracerHUD : MonoBehaviour
 {
+    [Header("Character Portrait")]
+    [SerializeField] private Image characterPortrait;
+    [SerializeField] private Sprite tracerPortrait;
+
+    [Header("Health HUD")]
+    [SerializeField] private HealthBarHUD healthBar;
+
     [Header("Weapon HUD")]
     [SerializeField] private TextMeshProUGUI ammoText;
     [SerializeField] private Image reloadBar;
@@ -34,6 +41,19 @@ public class TracerHUD : MonoBehaviour
 
         if (pulseBomb == null)
             pulseBomb = FindObjectOfType<TracerPulseBomb>();
+
+        if (healthBar == null)
+            healthBar = FindObjectOfType<HealthBarHUD>();
+
+        SetupCharacterPortrait();
+    }
+
+    private void SetupCharacterPortrait()
+    {
+        if (characterPortrait != null && tracerPortrait != null)
+        {
+            characterPortrait.sprite = tracerPortrait;
+        }
     }
 
     private void Update()
