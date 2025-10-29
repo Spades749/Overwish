@@ -6,8 +6,17 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/_Scenes/Scenes de Test/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
+    path: Assets/_Scenes/Bootstrap.unity
+    guid: 5596d2810583a3440a56b14678044484
+  - enabled: 1
+    path: Assets/_Scenes/Menu/MainMenu.unity
+    guid: 1b08dfa92c0f0e1429425cc385491175
+  - enabled: 1
+    path: Assets/_Scenes/Scenes de Test/TracerTest.unity
+    guid: 7ec0d7cf3eb2b4f429373815db3d1752
+  - enabled: 1
+    path: Assets/_Scenes/UI/TracerHUD.unity
+    guid: 6ae70ef54a2d9ef459bf5befd0b9fec2
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

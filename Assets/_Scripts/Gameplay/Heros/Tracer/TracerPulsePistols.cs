@@ -1,0 +1,225 @@
+using UnityEngine;
+
+public class TracerPulsePistols : HeroWeapon
+{
+    [Header("Pulse Pistols Settings")]
+    [SerializeField] private float damageMin = 1.5f;
+    [SerializeField] private float damageMax = 6f;
+    [SerializeField] private float spread = 3f;
+    [SerializeField] private int bulletsPerShot = 2;
+
+    [Header("Effects")]
+    [SerializeField] private ParticleSystem muzzleFlash;
+    [SerializeField] private GameObject impactEffectPrefab;
+    [SerializeField] private AudioClip fireSound;
+    [SerializeField] private AudioClip reloadSound;
+    [SerializeField] private AudioSource audioSource;
+
+    [Header("Feedback")]
+    [SerializeField] private float fireCameraShake = 0.02f;
+    [SerializeField] private float fireCameraShakeDuration = 0.05f;
+
+    [Header("Camera")]
+    [SerializeField] private Transform cameraRoot;
+
+    private bool isFiring = false;
+    private Camera mainCamera;
+
+    public int CurrentAmmo => currentAmmo;
+    public int MaxAmmo => maxAmmo;
+    public bool IsFiring => isFiring;
+    public bool IsReloading => isReloading;
+
+    protected override void Start()
+    {
+        base.Start();
+
+        weaponName = "Pulse Pistols";
+        maxAmmo = 40;
+        currentAmmo = maxAmmo;
+        fireRate = 20f;
+        reloadTime = 1f;
+        damage = damageMax;
+        range = 100f;
+
+        mainCamera = Camera.main;
+        if (mainCamera == null)
+        {
+            Debug.LogError("Main Camera not found!");
+        }
+
+        if (cameraRoot == null && mainCamera != null)
+        {
+            cameraRoot = mainCamera.transform.parent;
+        }
+
+        if (audioSource == null)
+        {
+            audioSource = GetComponent<AudioSource>();
+            if (audioSource == null)
+            {
+                audioSource = gameObject.AddComponent<AudioSource>();
+            }
+        }
+    }
+
+    private void Update()
+    {
+        if (isFiring && CanFire())
+        {
+            Fire();
+        }
+    }
+
+    public override void Fire()
+    {
+        if (currentAmmo <= 0 || !CanFire())
+            return;
+
+        for (int i = 0; i < bulletsPerShot; i++)
+        {
+            FireBullet();
+        }
+
+        currentAmmo--;
+        nextFireTime = Time.time + (1f / fireRate);
+        InvokeOnAmmoChanged(currentAmmo, maxAmmo);
+        InvokeOnWeaponFired();
+
+        PlayFireEffects();
+
+        if (CameraShake.Instance != null)
+        {
+            CameraShake.Instance.Shake(fireCameraShakeDuration, fireCameraShake);
+        }
+    }
+
+    private void FireBullet()
+    {
+        if (mainCamera == null)
+            return;
+
+        Vector3 direction = mainCamera.transform.forward;
+        direction = ApplySpread(direction);
+
+        RaycastHit hit;
+        Vector3 origin = mainCamera.transform.position;
+
+        if (Physics.Raycast(origin, direction, out hit, range))
+        {
+            float distance = hit.distance;
+            float damageFalloff = Mathf.Lerp(damageMax, damageMin, distance / range);
+
+            OnBulletHit(hit, damageFalloff);
+        }
+    }
+
+    private Vector3 ApplySpread(Vector3 direction)
+    {
+        float spreadX = Random.Range(-spread, spread);
+        float spreadY = Random.Range(-spread, spread);
+
+        Quaternion spreadRotation = Quaternion.Euler(spreadY, spreadX, 0);
+        return spreadRotation * direction;
+    }
+
+    private void OnBulletHit(RaycastHit hit, float damage)
+    {
+        if (impactEffectPrefab != null)
+        {
+            GameObject impact = Instantiate(impactEffectPrefab, hit.point, Quaternion.LookRotation(hit.normal));
+            Destroy(impact, 2f);
+        }
+
+        IDamageable damageable = hit.collider.GetComponent<IDamageable>();
+        if (damageable != null)
+        {
+            damageable.TakeDamage((int)damage);
+
+            if (HitmarkerManager.Instance != null)
+            {
+                HitmarkerManager.Instance.ShowHitmarker(HitmarkerManager.HitType.Normal);
+            }
+
+            Transform root = transform.root;
+            TracerPulseBomb pulseBomb = root.GetComponent<TracerPulseBomb>();
+            if (pulseBomb != null)
+            {
+                pulseBomb.AddCharge(damage);
+            }
+
+            if (damageable.IsDead())
+            {
+                OnEnemyKilled();
+            }
+        }
+    }
+
+    private void OnEnemyKilled()
+    {
+        if (TimeManager.Instance != null)
+        {
+            TimeManager.Instance.SlowMotion(0.2f, 0.5f);
+        }
+    }
+
+    protected override void ExecuteFire()
+    {
+    }
+
+    public void StartFiring()
+    {
+        isFiring = true;
+    }
+
+    public void StopFiring()
+    {
+        isFiring = false;
+    }
+
+    public override void StartReload()
+    {
+        if (isReloading || currentAmmo == maxAmmo)
+            return;
+
+        isReloading = true;
+        InvokeOnReloadStarted();
+
+        if (reloadSound != null && audioSource != null)
+        {
+            audioSource.PlayOneShot(reloadSound);
+        }
+
+        Invoke(nameof(CompleteReload), reloadTime);
+    }
+
+    private void CompleteReload()
+    {
+        currentAmmo = maxAmmo;
+        isReloading = false;
+
+        InvokeOnAmmoChanged(currentAmmo, maxAmmo);
+        InvokeOnReloadCompleted();
+    }
+
+    private void PlayFireEffects()
+    {
+        if (muzzleFlash != null)
+        {
+            muzzleFlash.Play();
+        }
+
+        if (fireSound != null && audioSource != null)
+        {
+            audioSource.PlayOneShot(fireSound);
+        }
+    }
+
+    public void ForceFullReload()
+    {
+        CancelInvoke(nameof(CompleteReload));
+        currentAmmo = maxAmmo;
+        isReloading = false;
+        InvokeOnAmmoChanged(currentAmmo, maxAmmo);
+    }
+}
