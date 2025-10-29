@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class GameBootstrap : MonoBehaviour
 {
@@ -13,19 +14,22 @@ public class GameBootstrap : MonoBehaviour
 
     [Header("Prefabs")]
     [SerializeField] private GameObject gameManagerPrefab;
+    [SerializeField] private GameObject loadingScreenPrefab;
+
+    private bool isInitialized = false;
 
     private void Awake()
     {
         InitializeGameSettings();
+        InitializeLoadingScreen();
         InitializeManagers();
-        ValidateSceneManager();
     }
 
     private void Start()
     {
         if (autoLoadMainMenu)
         {
-            LoadMainMenu();
+            StartCoroutine(LoadMainMenuWithLoading());
         }
     }
 
@@ -40,15 +44,24 @@ public class GameBootstrap : MonoBehaviour
         Debug.Log("GameBootstrap: Settings initialized");
     }
 
+    private void InitializeLoadingScreen()
+    {
+        if (LoadingScreen.Instance == null && loadingScreenPrefab != null)
+        {
+            Instantiate(loadingScreenPrefab);
+            Debug.Log("GameBootstrap: LoadingScreen instantiated");
+        }
+    }
+
     private void InitializeManagers()
     {
         if (PlayerPreferences.Instance == null)
         {
-            Debug.LogError("GameBootstrap: PlayerPreferences failed to initialize!");
+            Debug.LogError("GameBootstrap: PlayerPreferences failed!");
         }
         else
         {
-            Debug.Log("GameBootstrap: PlayerPreferences initialized");
+            Debug.Log("GameBootstrap: PlayerPreferences OK");
         }
 
         if (gameManagerPrefab != null && GameManager.Instance == null)
@@ -56,57 +69,103 @@ public class GameBootstrap : MonoBehaviour
             Instantiate(gameManagerPrefab);
             Debug.Log("GameBootstrap: GameManager instantiated");
         }
-        else if (GameManager.Instance != null)
-        {
-            Debug.Log("GameBootstrap: GameManager already exists");
-        }
-    }
 
-    private void ValidateSceneManager()
-    {
         if (SceneManager.instance == null)
         {
-            Debug.LogError("GameBootstrap: SceneManager instance not found! Make sure SceneManager is in Bootstrap scene.");
+            Debug.LogError("GameBootstrap: SceneManager not found!");
         }
         else
         {
-            Debug.Log("GameBootstrap: SceneManager found");
+            Debug.Log("GameBootstrap: SceneManager OK");
+        }
+
+        isInitialized = true;
+    }
+
+    private IEnumerator LoadMainMenuWithLoading()
+    {
+        if (!isInitialized)
+        {
+            yield return new WaitUntil(() => isInitialized);
+        }
+
+        if (SceneManager.instance == null)
+        {
+            Debug.LogError("Cannot load MainMenu: SceneManager is null");
+            yield break;
+        }
+
+        if (SceneManager.instance.IsSceneLoaded(mainMenuSceneName))
+        {
+            Debug.LogWarning($"MainMenu already loaded");
+            yield break;
+        }
+
+        // Show loading
+        if (LoadingScreen.Instance != null)
+        {
+            LoadingScreen.Instance.Show();
+        }
+
+        // Simulate init
+        yield return StartCoroutine(SimulateLoading(0f, 0.2f, 0.5f));
+
+        // Load scene
+        Debug.Log($"Loading MainMenu: {mainMenuSceneName}");
+        var loadOp = UnityEngine.SceneManagement.SceneManager.LoadSceneAsync(mainMenuSceneName, LoadSceneMode.Additive);
+
+        if (loadOp != null)
+        {
+            while (!loadOp.isDone)
+            {
+                float progress = Mathf.Lerp(0.2f, 1f, loadOp.progress / 0.9f);
+                if (LoadingScreen.Instance != null)
+                {
+                    LoadingScreen.Instance.SetProgress(progress);
+                }
+                yield return null;
+            }
+        }
+
+        yield return new WaitForSeconds(0.2f);
+
+        // Hide loading
+        if (LoadingScreen.Instance != null)
+        {
+            LoadingScreen.Instance.Hide();
+        }
+
+        Debug.Log("MainMenu loaded!");
+    }
+
+    private IEnumerator SimulateLoading(float start, float end, float duration)
+    {
+        float elapsed = 0f;
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            float progress = Mathf.Lerp(start, end, elapsed / duration);
+
+            if (LoadingScreen.Instance != null)
+            {
+                LoadingScreen.Instance.SetProgress(progress);
+            }
+
+            yield return null;
         }
     }
 
     public void LoadMainMenu()
     {
-        if (SceneManager.instance == null)
-        {
-            Debug.LogError("Cannot load MainMenu: SceneManager instance is null");
-            return;
-        }
-
-        if (SceneManager.instance.IsSceneLoaded(mainMenuSceneName))
-        {
-            Debug.LogWarning($"MainMenu ({mainMenuSceneName}) is already loaded");
-            return;
-        }
-
-        Debug.Log($"Loading MainMenu: {mainMenuSceneName}");
-        SceneManager.instance.CallSceneLoad(mainMenuSceneName, LoadSceneMode.Additive);
+        StartCoroutine(LoadMainMenuWithLoading());
     }
 
     public void UnloadMainMenu()
     {
-        if (SceneManager.instance == null)
-        {
-            Debug.LogError("Cannot unload MainMenu: SceneManager instance is null");
+        if (SceneManager.instance == null || !SceneManager.instance.IsSceneLoaded(mainMenuSceneName))
             return;
-        }
 
-        if (!SceneManager.instance.IsSceneLoaded(mainMenuSceneName))
-        {
-            Debug.LogWarning($"MainMenu ({mainMenuSceneName}) is not loaded");
-            return;
-        }
-
-        Debug.Log($"Unloading MainMenu: {mainMenuSceneName}");
+        Debug.Log($"Unloading MainMenu");
         SceneManager.instance.CallSceneUnload(mainMenuSceneName);
     }
 }
