@@ -3,32 +3,45 @@ using UnityEngine.InputSystem;
 
 public class WeaponSway : MonoBehaviour
 {
+    [Header("Sway Settings")]
     [SerializeField] private float swayAmount = 0.02f;
+    [SerializeField] private float maxSwayAmount = 0.06f;
     [SerializeField] private float smoothAmount = 6f;
 
+    [Header("Rotation Sway")]
+    [SerializeField] private float rotationSwayAmount = 4f;
+
     private Vector3 initialPosition;
-    private Vector2 lookInput;
+    private Quaternion initialRotation;
 
     private void Start()
     {
         initialPosition = transform.localPosition;
+        initialRotation = transform.localRotation;
     }
 
     private void Update()
     {
-        float mouseX = lookInput.x * swayAmount;
-        float mouseY = lookInput.y * swayAmount;
+        Vector2 mouseDelta = Mouse.current.delta.ReadValue();
 
-        Vector3 targetPosition = new Vector3(-mouseX, -mouseY, 0) + initialPosition;
+        float moveX = Mathf.Clamp(mouseDelta.x * swayAmount, -maxSwayAmount, maxSwayAmount);
+        float moveY = Mathf.Clamp(mouseDelta.y * swayAmount, -maxSwayAmount, maxSwayAmount);
+
+        Vector3 targetPosition = new Vector3(-moveX, -moveY, 0) + initialPosition;
         transform.localPosition = Vector3.Lerp(
             transform.localPosition,
             targetPosition,
             Time.deltaTime * smoothAmount
         );
-    }
 
-    public void OnLook(InputAction.CallbackContext context)
-    {
-        lookInput = context.ReadValue<Vector2>();
+        float rotX = -mouseDelta.y * rotationSwayAmount;
+        float rotY = mouseDelta.x * rotationSwayAmount;
+
+        Quaternion targetRotation = initialRotation * Quaternion.Euler(rotX, rotY, 0);
+        transform.localRotation = Quaternion.Slerp(
+            transform.localRotation,
+            targetRotation,
+            Time.deltaTime * smoothAmount
+        );
     }
 }

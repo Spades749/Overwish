@@ -9,11 +9,15 @@ public class TracerPulsePistols : HeroWeapon
     [SerializeField] private float spread = 3f;
     [SerializeField] private int bulletsPerShot = 2;
 
-    [FormerlySerializedAs("muzzleFlash")]
+    [Header("Weapon References")]
+    [SerializeField] private Transform leftMuzzle;
+    [SerializeField] private Transform rightMuzzle;
+
     [Header("Effects")]
     [SerializeField] private ParticleSystem LeftMuzzleFlash;
     [SerializeField] private ParticleSystem RightMuzzleFlash;
     [SerializeField] private GameObject impactEffectPrefab;
+    [SerializeField] private GameObject bulletTrailPrefab;
     [SerializeField] private AudioClip fireSound;
     [SerializeField] private AudioClip reloadSound;
     [SerializeField] private AudioSource audioSource;
@@ -27,6 +31,7 @@ public class TracerPulsePistols : HeroWeapon
 
     private bool isFiring = false;
     private Camera mainCamera;
+    private bool useLeftGun = true;
 
     public int CurrentAmmo => currentAmmo;
     public int MaxAmmo => maxAmmo;
@@ -64,6 +69,32 @@ public class TracerPulsePistols : HeroWeapon
                 audioSource = gameObject.AddComponent<AudioSource>();
             }
         }
+
+        if (leftMuzzle == null)
+        {
+            Transform leftPulse = transform.Find("Left_Pulse");
+            if (leftPulse != null)
+            {
+                leftMuzzle = leftPulse.Find("LeftMuzzle");
+                if (leftMuzzle == null)
+                {
+                    Debug.LogWarning("LeftMuzzle not found! Create an empty GameObject called 'LeftMuzzle' as child of 'Left_Pulse'");
+                }
+            }
+        }
+
+        if (rightMuzzle == null)
+        {
+            Transform rightPulse = transform.Find("Right_Pulse");
+            if (rightPulse != null)
+            {
+                rightMuzzle = rightPulse.Find("RightMuzzle");
+                if (rightMuzzle == null)
+                {
+                    Debug.LogWarning("RightMuzzle not found! Create an empty GameObject called 'RightMuzzle' as child of 'Right_Pulse'");
+                }
+            }
+        }
     }
 
     private void Update()
@@ -95,6 +126,8 @@ public class TracerPulsePistols : HeroWeapon
         {
             CameraShake.Instance.Shake(fireCameraShakeDuration, fireCameraShake);
         }
+
+        useLeftGun = !useLeftGun;
     }
 
     private void FireBullet()
@@ -102,18 +135,48 @@ public class TracerPulsePistols : HeroWeapon
         if (mainCamera == null)
             return;
 
+        Transform currentMuzzle = useLeftGun ? leftMuzzle : rightMuzzle;
+
+        Vector3 muzzlePosition = currentMuzzle != null ? currentMuzzle.position : mainCamera.transform.position;
+
         Vector3 direction = mainCamera.transform.forward;
         direction = ApplySpread(direction);
 
         RaycastHit hit;
-        Vector3 origin = mainCamera.transform.position;
+        Vector3 cameraOrigin = mainCamera.transform.position;
 
-        if (Physics.Raycast(origin, direction, out hit, range))
+        if (Physics.Raycast(cameraOrigin, direction, out hit, range))
         {
             float distance = hit.distance;
             float damageFalloff = Mathf.Lerp(damageMax, damageMin, distance / range);
 
+            CreateBulletTrail(muzzlePosition, hit.point);
             OnBulletHit(hit, damageFalloff);
+        }
+        else
+        {
+            Vector3 endPoint = cameraOrigin + direction * range;
+
+            CreateBulletTrail(muzzlePosition, endPoint);
+        }
+    }
+
+    private void CreateBulletTrail(Vector3 start, Vector3 end)
+    {
+        if (bulletTrailPrefab == null)
+            return;
+
+        GameObject trail = Instantiate(bulletTrailPrefab);
+        BulletTrail bulletTrail = trail.GetComponent<BulletTrail>();
+
+        if (bulletTrail != null)
+        {
+            bulletTrail.Initialize(start, end);
+        }
+        else
+        {
+            Debug.LogWarning("BulletTrail component not found on bulletTrailPrefab!");
+            Destroy(trail);
         }
     }
 
@@ -134,15 +197,25 @@ public class TracerPulsePistols : HeroWeapon
             Destroy(impact, 2f);
         }
 
+        EnemyHeadshot headshot = hit.collider.GetComponent<EnemyHeadshot>();
+        if (headshot != null)
+        {
+            headshot.TakeDamage((int)damage);
+
+            Transform root = transform.root;
+            TracerPulseBomb pulseBomb = root.GetComponent<TracerPulseBomb>();
+            if (pulseBomb != null)
+            {
+                pulseBomb.AddCharge(damage * 2f);
+            }
+
+            return;
+        }
+
         IDamageable damageable = hit.collider.GetComponent<IDamageable>();
         if (damageable != null)
         {
             damageable.TakeDamage((int)damage);
-
-            if (HitmarkerManager.Instance != null)
-            {
-                HitmarkerManager.Instance.ShowHitmarker(HitmarkerManager.HitType.Normal);
-            }
 
             Transform root = transform.root;
             TracerPulseBomb pulseBomb = root.GetComponent<TracerPulseBomb>();
@@ -207,12 +280,11 @@ public class TracerPulsePistols : HeroWeapon
 
     private void PlayFireEffects()
     {
-        if (LeftMuzzleFlash != null)
+        if (useLeftGun && LeftMuzzleFlash != null)
         {
             LeftMuzzleFlash.Play();
         }
-
-        if (RightMuzzleFlash != null)
+        else if (!useLeftGun && RightMuzzleFlash != null)
         {
             RightMuzzleFlash.Play();
         }

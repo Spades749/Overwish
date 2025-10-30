@@ -5,12 +5,13 @@ public class Enemy : MonoBehaviour, IDamageable
     [Header("Stats")]
     [SerializeField] private int maxHealth = 100;
     [SerializeField] private int scoreValue = 100;
+    [SerializeField] private float headshotMultiplier = 2f;
 
     [Header("Attack")]
     [SerializeField] private int damageToPlayer = 20;
     [SerializeField] private float attackCooldown = 1.5f;
 
-    [Header("Loot (Optionnel)")]
+    [Header("Loot")]
     [SerializeField] private GameObject ammoPickupPrefab;
     [SerializeField] private GameObject healthPickupPrefab;
     [SerializeField] private float dropChance = 0.3f;
@@ -33,11 +34,32 @@ public class Enemy : MonoBehaviour, IDamageable
 
     public void TakeDamage(int damage)
     {
+        TakeDamage(damage, false);
+    }
+
+    public void TakeDamage(int damage, bool isHeadshot)
+    {
         if (isDead)
             return;
 
-        currentHealth -= damage;
-        Debug.Log($"{gameObject.name} took {damage} damage. Health: {currentHealth}/{maxHealth}");
+        int finalDamage = damage;
+
+        if (isHeadshot)
+        {
+            finalDamage = Mathf.RoundToInt(damage * headshotMultiplier);
+            Debug.Log($"<color=red>HEADSHOT!</color> {finalDamage} damage");
+        }
+
+        currentHealth -= finalDamage;
+        Debug.Log($"{gameObject.name} took {finalDamage} damage. Health: {currentHealth}/{maxHealth}");
+
+        if (HitmarkerManager.Instance != null)
+        {
+            HitmarkerManager.HitType hitType = isHeadshot ?
+                HitmarkerManager.HitType.Headshot :
+                HitmarkerManager.HitType.Normal;
+            HitmarkerManager.Instance.ShowHitmarker(hitType);
+        }
 
         if (currentHealth <= 0)
         {
@@ -78,9 +100,7 @@ public class Enemy : MonoBehaviour, IDamageable
         }
 
         DropLoot();
-
         DisableComponents();
-
         Destroy(gameObject, 2f);
     }
 
@@ -111,7 +131,7 @@ public class Enemy : MonoBehaviour, IDamageable
 
     #endregion
 
-    #region Attack (Optionnel - si ennemi actif)
+    #region Attack
 
     private void OnCollisionEnter(Collision collision)
     {

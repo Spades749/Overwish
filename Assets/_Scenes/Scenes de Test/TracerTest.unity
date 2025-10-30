@@ -575,6 +575,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 100
   scoreValue: 100
+  headshotMultiplier: 2
   damageToPlayer: 20
   attackCooldown: 1.5
   ammoPickupPrefab: {fileID: 0}
@@ -783,7 +784,7 @@ Light:
   m_BounceIntensity: 1
   m_ColorTemperature: 6570
   m_UseColorTemperature: 0
-  m_BoundingSphereOverride: {x: 4.8603212e+30, y: 2.2721062e+23, z: 6.562177e-10, w: 2.6726203e+23}
+  m_BoundingSphereOverride: {x: 4.9435997e-20, y: 1.74498e-39, z: 2.9607e-41, w: 1.8360561e+25}
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
   m_ForceVisible: 0
@@ -819,7 +820,7 @@ Transform:
   m_GameObject: {fileID: 602744486}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.5, y: -0.3, z: 1.371}
+  m_LocalPosition: {x: 0.5, y: -0.251, z: 1.371}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -5771,13 +5772,37 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2225440571541060868, guid: 3d475f10d076c444d8584c1be775ba38, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 718407471}
   m_SourcePrefab: {fileID: 100100000, guid: 3d475f10d076c444d8584c1be775ba38, type: 3}
 --- !u!4 &718407469 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1560931321180727230, guid: 3d475f10d076c444d8584c1be775ba38, type: 3}
   m_PrefabInstance: {fileID: 718407468}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &718407470 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2225440571541060868, guid: 3d475f10d076c444d8584c1be775ba38, type: 3}
+  m_PrefabInstance: {fileID: 718407468}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &718407471
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 718407470}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6274d0936e0ae0248a6a242a95916ade, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  swayAmount: 0.0001
+  maxSwayAmount: 0.06
+  smoothAmount: 6
+  rotationSwayAmount: 0.04
 --- !u!1 &762235461
 GameObject:
   m_ObjectHideFlags: 0
@@ -6358,7 +6383,7 @@ Transform:
   m_GameObject: {fileID: 1053336044}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.5, y: -0.3, z: 1.373}
+  m_LocalPosition: {x: -0.5, y: -0.251, z: 1.373}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -11453,6 +11478,53 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1524920071
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1524920073}
+  - component: {fileID: 1524920072}
+  m_Layer: 0
+  m_Name: '@BulletTrailPool'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1524920072
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1524920071}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b097c3749144074b9e1c287b58c5161, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bulletTrailPrefab: {fileID: 5573498672231711841, guid: 1aee10389af14904694483cee59016d5, type: 3}
+  poolSize: 20
+  expandPool: 1
+--- !u!4 &1524920073
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1524920071}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 511.54053, y: 0, z: -87.57288}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1560268347
 GameObject:
   m_ObjectHideFlags: 0
@@ -11487,6 +11559,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 100
   scoreValue: 100
+  headshotMultiplier: 2
   damageToPlayer: 20
   attackCooldown: 1.5
   ammoPickupPrefab: {fileID: 0}
@@ -11701,13 +11774,37 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2225440571541060868, guid: 3d475f10d076c444d8584c1be775ba38, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1742286992}
   m_SourcePrefab: {fileID: 100100000, guid: 3d475f10d076c444d8584c1be775ba38, type: 3}
 --- !u!4 &1742286990 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1560931321180727230, guid: 3d475f10d076c444d8584c1be775ba38, type: 3}
   m_PrefabInstance: {fileID: 1742286989}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1742286991 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2225440571541060868, guid: 3d475f10d076c444d8584c1be775ba38, type: 3}
+  m_PrefabInstance: {fileID: 1742286989}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1742286992
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1742286991}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6274d0936e0ae0248a6a242a95916ade, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  swayAmount: 0.0001
+  maxSwayAmount: 0.06
+  smoothAmount: 6
+  rotationSwayAmount: 0.04
 --- !u!1 &1825608080
 GameObject:
   m_ObjectHideFlags: 0
@@ -11833,6 +11930,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 100
   scoreValue: 100
+  headshotMultiplier: 2
   damageToPlayer: 20
   attackCooldown: 1.5
   ammoPickupPrefab: {fileID: 0}
@@ -11999,7 +12097,7 @@ Light:
   m_BounceIntensity: 1
   m_ColorTemperature: 6570
   m_UseColorTemperature: 0
-  m_BoundingSphereOverride: {x: 5.612e-42, y: 0, z: 0, w: 1e-45}
+  m_BoundingSphereOverride: {x: 2.9066e-41, y: 2.524355e-29, z: 0, w: 1e-45}
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
   m_ForceVisible: 0
@@ -12353,6 +12451,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 100
   scoreValue: 100
+  headshotMultiplier: 2
   damageToPlayer: 20
   attackCooldown: 1.5
   ammoPickupPrefab: {fileID: 0}
@@ -12513,7 +12612,6 @@ GameObject:
   m_Component:
   - component: {fileID: 2068043019}
   - component: {fileID: 2068043020}
-  - component: {fileID: 2068043021}
   m_Layer: 11
   m_Name: PulsePistols
   m_TagString: Untagged
@@ -12561,31 +12659,20 @@ MonoBehaviour:
   range: 100
   damageMin: 1.5
   damageMax: 6
-  spread: 3
+  spread: 1.5
   bulletsPerShot: 2
+  leftMuzzle: {fileID: 1053336045}
+  rightMuzzle: {fileID: 602744487}
   LeftMuzzleFlash: {fileID: 1053336047}
   RightMuzzleFlash: {fileID: 602744489}
   impactEffectPrefab: {fileID: 8862856126755337062, guid: 712ed85ee30a14f42b6f9f6fce58855f, type: 3}
+  bulletTrailPrefab: {fileID: 5573498672231711841, guid: 1aee10389af14904694483cee59016d5, type: 3}
   fireSound: {fileID: 0}
   reloadSound: {fileID: 0}
   audioSource: {fileID: 0}
   fireCameraShake: 0.02
   fireCameraShakeDuration: 0.05
   cameraRoot: {fileID: 326605542}
---- !u!114 &2068043021
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2068043018}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6274d0936e0ae0248a6a242a95916ade, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  swayAmount: 0.02
-  smoothAmount: 6
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -12597,6 +12684,7 @@ SceneRoots:
   - {fileID: 1983919194}
   - {fileID: 1837839299}
   - {fileID: 95803983}
+  - {fileID: 1524920073}
   - {fileID: 803390073}
   - {fileID: 1825608084}
   - {fileID: 367761168}
