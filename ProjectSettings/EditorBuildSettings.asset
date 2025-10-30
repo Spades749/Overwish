@@ -20,6 +20,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Scenes/UI/InGameMenu.unity
     guid: 2337dd7ca841c984384c591aba468c3a
+  - enabled: 1
+    path: Assets/_Scenes/Levels/DemoScene.unity
+    guid: c5f4a9658803981469ebe90da3bd7fbf
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

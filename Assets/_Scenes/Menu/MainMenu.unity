@@ -450,6 +450,34 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1483323949}
     m_Modifications:
+    - target: {fileID: 985613588521393299, guid: 71bd4dabc3443a84bae028de8c518b1c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 985613588521393299, guid: 71bd4dabc3443a84bae028de8c518b1c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 985613588521393299, guid: 71bd4dabc3443a84bae028de8c518b1c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 590237003}
+    - target: {fileID: 985613588521393299, guid: 71bd4dabc3443a84bae028de8c518b1c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 985613588521393299, guid: 71bd4dabc3443a84bae028de8c518b1c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnLoadAndUnloadCall
+      objectReference: {fileID: 0}
+    - target: {fileID: 985613588521393299, guid: 71bd4dabc3443a84bae028de8c518b1c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CallLoadScene, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 985613588521393299, guid: 71bd4dabc3443a84bae028de8c518b1c, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 2461870774344325305, guid: 71bd4dabc3443a84bae028de8c518b1c, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -605,8 +633,35 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7847207945545415343, guid: 71bd4dabc3443a84bae028de8c518b1c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 590237003}
   m_SourcePrefab: {fileID: 100100000, guid: 71bd4dabc3443a84bae028de8c518b1c, type: 3}
+--- !u!1 &590237002 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7847207945545415343, guid: 71bd4dabc3443a84bae028de8c518b1c, type: 3}
+  m_PrefabInstance: {fileID: 590237001}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &590237003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 590237002}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16dbd2d3c418ff34eb48e4f6c979a62c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  loadParameters:
+  - sceneName: DemoScene
+    loadMode: 0
+  - sceneName: TracerHUD
+    loadMode: 1
+  unloadParameters:
+  - MainMenu
 --- !u!1001 &686641698
 PrefabInstance:
   m_ObjectHideFlags: 0
