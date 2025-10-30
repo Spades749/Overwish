@@ -3684,7 +3684,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 4441083572545051673}
     m_Modifications:
     - target: {fileID: 3635857822683794617, guid: 2c16241a971b0164e8708c66d96d6bf4, type: 3}
       propertyPath: m_Name
@@ -3692,7 +3692,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4632103306505018310, guid: 2c16241a971b0164e8708c66d96d6bf4, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.0099314
+      value: 1.0099316
       objectReference: {fileID: 0}
     - target: {fileID: 4632103306505018310, guid: 2c16241a971b0164e8708c66d96d6bf4, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3739,6 +3739,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2c16241a971b0164e8708c66d96d6bf4, type: 3}
+--- !u!4 &784276106 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4632103306505018310, guid: 2c16241a971b0164e8708c66d96d6bf4, type: 3}
+  m_PrefabInstance: {fileID: 784276105}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &791197914
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9008,9 +9013,17 @@ PrefabInstance:
     - {fileID: 1040190763416364423, guid: 4c1e9b8c73032144b8995ed84ea898d7, type: 3}
     - {fileID: 6539840942423694963, guid: 4c1e9b8c73032144b8995ed84ea898d7, type: 3}
     - {fileID: 6579107432336500904, guid: 4c1e9b8c73032144b8995ed84ea898d7, type: 3}
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 7773481012379700741, guid: 4c1e9b8c73032144b8995ed84ea898d7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 784276106}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4c1e9b8c73032144b8995ed84ea898d7, type: 3}
+--- !u!4 &4441083572545051673 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7773481012379700741, guid: 4c1e9b8c73032144b8995ed84ea898d7, type: 3}
+  m_PrefabInstance: {fileID: 4441083572545051672}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -9027,5 +9040,4 @@ SceneRoots:
   - {fileID: 798352294}
   - {fileID: 1990692308}
   - {fileID: 1437644915}
-  - {fileID: 784276105}
   - {fileID: 2050069826}
