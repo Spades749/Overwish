@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class TracerPulsePistols : HeroWeapon
 {
@@ -8,8 +9,10 @@ public class TracerPulsePistols : HeroWeapon
     [SerializeField] private float spread = 3f;
     [SerializeField] private int bulletsPerShot = 2;
 
+    [FormerlySerializedAs("muzzleFlash")]
     [Header("Effects")]
-    [SerializeField] private ParticleSystem muzzleFlash;
+    [SerializeField] private ParticleSystem LeftMuzzleFlash;
+    [SerializeField] private ParticleSystem RightMuzzleFlash;
     [SerializeField] private GameObject impactEffectPrefab;
     [SerializeField] private AudioClip fireSound;
     [SerializeField] private AudioClip reloadSound;
@@ -204,9 +207,14 @@ public class TracerPulsePistols : HeroWeapon
 
     private void PlayFireEffects()
     {
-        if (muzzleFlash != null)
+        if (LeftMuzzleFlash != null)
         {
-            muzzleFlash.Play();
+            LeftMuzzleFlash.Play();
+        }
+
+        if (RightMuzzleFlash != null)
+        {
+            RightMuzzleFlash.Play();
         }
 
         if (fireSound != null && audioSource != null)
