@@ -194,6 +194,23 @@ public class TracerPulsePistols : HeroWeapon
         if (impactEffectPrefab != null)
         {
             GameObject impact = Instantiate(impactEffectPrefab, hit.point, Quaternion.LookRotation(hit.normal));
+
+            Color surfaceColor = GetSurfaceColor(hit);
+
+            ParticleSystem ps = impact.GetComponent<ParticleSystem>();
+            if (ps != null)
+            {
+                var main = ps.main;
+                main.startColor = new ParticleSystem.MinMaxGradient(surfaceColor);
+            }
+
+            ParticleSystem[] childParticles = impact.GetComponentsInChildren<ParticleSystem>();
+            foreach (ParticleSystem childPs in childParticles)
+            {
+                var childMain = childPs.main;
+                childMain.startColor = new ParticleSystem.MinMaxGradient(surfaceColor);
+            }
+
             Destroy(impact, 2f);
         }
 
@@ -229,6 +246,38 @@ public class TracerPulsePistols : HeroWeapon
                 OnEnemyKilled();
             }
         }
+    }
+
+    private Color GetSurfaceColor(RaycastHit hit)
+    {
+        Color color = Color.white;
+
+        Renderer renderer = hit.collider.GetComponent<Renderer>();
+        if (renderer == null || renderer.material == null)
+            return color;
+
+        Material mat = renderer.material;
+
+        if (mat.HasProperty("_BaseColor"))
+        {
+            color = mat.GetColor("_BaseColor");
+        }
+        else if (mat.HasProperty("_Color"))
+        {
+            color = mat.GetColor("_Color");
+        }
+
+        if (mat.mainTexture is Texture2D texture && texture.isReadable)
+        {
+            Vector2 pixelUV = hit.textureCoord;
+            pixelUV.x *= texture.width;
+            pixelUV.y *= texture.height;
+
+            Color textureColor = texture.GetPixel((int)pixelUV.x, (int)pixelUV.y);
+            color *= textureColor;
+        }
+
+        return color;
     }
 
     private void OnEnemyKilled()
