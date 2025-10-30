@@ -42,6 +42,15 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "AltFire",
+                    "type": "Button",
+                    "id": "abe713fd-b640-4460-8d4a-2249ae331661",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "Press",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "Reload",
                     "type": "Button",
                     "id": "b7a6ccf9-3923-4ba5-8eb5-0509c9e8703e",
@@ -255,23 +264,23 @@
                 },
                 {
                     "name": "",
+                    "id": "ce476204-68f0-4e97-8d99-b7a1851c28b0",
+                    "path": "<Mouse>/rightButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "AltFire",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "6811ec62-3f5c-4dfa-b6bc-bbf52821552d",
                     "path": "<Keyboard>/r",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
                     "action": "Reload",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "a530e3c2-e65e-4ea2-915a-ecd08644890c",
-                    "path": "<Mouse>/rightButton",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Ability1",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
