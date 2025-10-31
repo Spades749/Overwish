@@ -23,6 +23,15 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Scenes/Levels/DemoScene.unity
     guid: c5f4a9658803981469ebe90da3bd7fbf
+  - enabled: 1
+    path: Assets/_Scenes/Scenes de Test/CassidyTest.unity
+    guid: ebc8ecd817e9ab14ab1eea77e57de620
+  - enabled: 1
+    path: Assets/_Scenes/UI/CassidyHUD.unity
+    guid: 58363fed52651c245a0e8466746b90dd
+  - enabled: 1
+    path: Assets/_Scenes/UI/OptionsScene.unity
+    guid: 2c96c42458654b74abe74bef273d7fc8
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

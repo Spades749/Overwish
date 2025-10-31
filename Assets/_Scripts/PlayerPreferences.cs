@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.IO;
+using System.Collections.Generic;
 
 public class PlayerPreferences : MonoBehaviour
 {
@@ -26,10 +27,12 @@ public class PlayerPreferences : MonoBehaviour
         public float masterVolume = 1f;
         public float sfxVolume = 1f;
         public float musicVolume = 1f;
+        public float hitmarkerVolume = 1f;
 
         // Controls
         public float mouseSensitivity = 1f;
         public bool invertY = false;
+        public Dictionary<string, string> keyBindings = new Dictionary<string, string>();
 
         // Graphics
         public bool fullscreen = true;
@@ -84,6 +87,13 @@ public class PlayerPreferences : MonoBehaviour
             {
                 string json = File.ReadAllText(savePath);
                 data = JsonUtility.FromJson<PreferencesData>(json);
+
+                // Ensure keyBindings is initialized
+                if (data.keyBindings == null)
+                {
+                    data.keyBindings = new Dictionary<string, string>();
+                }
+
                 ApplySettings();
                 Debug.Log($"Preferences loaded from: {savePath}");
             }
@@ -118,6 +128,7 @@ public class PlayerPreferences : MonoBehaviour
         data = new PreferencesData();
         data.resolutionWidth = Screen.currentResolution.width;
         data.resolutionHeight = Screen.currentResolution.height;
+        data.keyBindings = new Dictionary<string, string>();
         ApplySettings();
         SavePreferences();
         Debug.Log("Default preferences created");
@@ -125,7 +136,7 @@ public class PlayerPreferences : MonoBehaviour
 
     private void ApplySettings()
     {
-        AudioListener.volume = data.masterVolume;
+        // Audio settings are applied through AudioManager
         QualitySettings.SetQualityLevel(data.qualityLevel, true);
         Screen.SetResolution(data.resolutionWidth, data.resolutionHeight, data.fullscreen);
     }
@@ -135,20 +146,21 @@ public class PlayerPreferences : MonoBehaviour
     public void SetMasterVolume(float volume)
     {
         data.masterVolume = Mathf.Clamp01(volume);
-        AudioListener.volume = data.masterVolume;
-        SavePreferences();
     }
 
     public void SetSFXVolume(float volume)
     {
         data.sfxVolume = Mathf.Clamp01(volume);
-        SavePreferences();
     }
 
     public void SetMusicVolume(float volume)
     {
         data.musicVolume = Mathf.Clamp01(volume);
-        SavePreferences();
+    }
+
+    public void SetHitmarkerVolume(float volume)
+    {
+        data.hitmarkerVolume = Mathf.Clamp01(volume);
     }
 
     #endregion
@@ -158,13 +170,31 @@ public class PlayerPreferences : MonoBehaviour
     public void SetMouseSensitivity(float sensitivity)
     {
         data.mouseSensitivity = Mathf.Clamp(sensitivity, 0.1f, 5f);
-        SavePreferences();
     }
 
     public void SetInvertY(bool invert)
     {
         data.invertY = invert;
+    }
+
+    public void SetKeyBinding(string actionName, string bindingPath)
+    {
+        if (data.keyBindings == null)
+        {
+            data.keyBindings = new Dictionary<string, string>();
+        }
+
+        data.keyBindings[actionName] = bindingPath;
         SavePreferences();
+    }
+
+    public string GetKeyBinding(string actionName)
+    {
+        if (data.keyBindings != null && data.keyBindings.ContainsKey(actionName))
+        {
+            return data.keyBindings[actionName];
+        }
+        return null;
     }
 
     #endregion
@@ -175,7 +205,6 @@ public class PlayerPreferences : MonoBehaviour
     {
         data.fullscreen = fullscreen;
         Screen.fullScreen = fullscreen;
-        SavePreferences();
     }
 
     public void SetResolution(int width, int height)
@@ -183,14 +212,12 @@ public class PlayerPreferences : MonoBehaviour
         data.resolutionWidth = width;
         data.resolutionHeight = height;
         Screen.SetResolution(width, height, data.fullscreen);
-        SavePreferences();
     }
 
     public void SetQualityLevel(int level)
     {
         data.qualityLevel = Mathf.Clamp(level, 0, QualitySettings.names.Length - 1);
         QualitySettings.SetQualityLevel(data.qualityLevel, true);
-        SavePreferences();
     }
 
     #endregion

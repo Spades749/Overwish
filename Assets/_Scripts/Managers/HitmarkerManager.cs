@@ -18,11 +18,6 @@ public class HitmarkerManager : MonoBehaviour
     [SerializeField] private Color headshotColor = new Color(1f, 0.2f, 0.2f, 1f);
     [SerializeField] private Color stuckColor = new Color(1f, 0.5f, 0f, 1f);
 
-    [Header("Audio")]
-    [SerializeField] private AudioClip normalHitSound;
-    [SerializeField] private AudioClip headshotSound;
-    [SerializeField] private AudioClip stuckSound;
-
     [Header("Stuck Notification")]
     [SerializeField] private float stuckNotificationDuration = 1f;
     [SerializeField] private float stuckNotificationFadeTime = 0.3f;
@@ -30,7 +25,6 @@ public class HitmarkerManager : MonoBehaviour
     private Canvas canvas;
     private GameObject hitmarkerContainer;
     private Image[] hitmarkerLines = new Image[4];
-    private AudioSource audioSource;
     private Coroutine currentHitmarkerCoroutine;
 
     private TextMeshProUGUI stuckNotificationText;
@@ -57,7 +51,6 @@ public class HitmarkerManager : MonoBehaviour
 
         SetupHitmarker();
         SetupStuckNotification();
-        SetupAudio();
     }
 
     private void SetupHitmarker()
@@ -154,14 +147,6 @@ public class HitmarkerManager : MonoBehaviour
         notificationObj.SetActive(false);
     }
 
-    private void SetupAudio()
-    {
-        audioSource = gameObject.AddComponent<AudioSource>();
-        audioSource.playOnAwake = false;
-        audioSource.spatialBlend = 0f;
-        audioSource.volume = 0.5f;
-    }
-
     public void ShowHitmarker(HitType hitType = HitType.Normal)
     {
         if (currentHitmarkerCoroutine != null)
@@ -182,9 +167,9 @@ public class HitmarkerManager : MonoBehaviour
 
         stuckNotificationCoroutine = StartCoroutine(StuckNotificationCoroutine());
 
-        if (stuckSound != null && audioSource != null)
+        if (AudioManager.Instance != null)
         {
-            audioSource.PlayOneShot(stuckSound);
+            AudioManager.Instance.PlaySFX(null);
         }
     }
 
@@ -234,11 +219,17 @@ public class HitmarkerManager : MonoBehaviour
 
     private void PlayHitSound(HitType hitType)
     {
-        AudioClip clip = hitType == HitType.Headshot ? headshotSound : normalHitSound;
+        if (AudioManager.Instance == null)
+            return;
 
-        if (clip != null && audioSource != null)
+        switch (hitType)
         {
-            audioSource.PlayOneShot(clip);
+            case HitType.Normal:
+                AudioManager.Instance.PlayHitmarker();
+                break;
+            case HitType.Headshot:
+                AudioManager.Instance.PlayHeadshot();
+                break;
         }
     }
 }

@@ -8268,8 +8268,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72f5dc854444bb14582c3068e0ad5826, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  audioMixer: {fileID: 24100000, guid: 57eb21d8502a7b04a8e45a5e6eba4917, type: 2}
   sfxSource: {fileID: 0}
   musicSource: {fileID: 0}
+  hitmarkerSource: {fileID: 0}
   hitmarkerSound: {fileID: 0}
   headshotSound: {fileID: 0}
   killSound: {fileID: 0}
