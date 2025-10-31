@@ -99,8 +99,8 @@ public class CassidyDeadeye : HeroAbility
         if (deadeyeUI != null)
             deadeyeUI.SetActive(true);
 
-        if (activationSound != null)
-            AudioSource.PlayClipAtPoint(activationSound, transform.position);
+        if (activationSound != null && AudioManager.Instance != null)
+            AudioManager.Instance.PlaySFX(activationSound);
 
         Debug.Log("<color=red>IT'S HIGH NOON!</color>");
 
@@ -158,8 +158,8 @@ public class CassidyDeadeye : HeroAbility
                         {
                             existingTarget.isLocked = true;
 
-                            if (lockOnSound != null)
-                                AudioSource.PlayClipAtPoint(lockOnSound, transform.position);
+                            if (lockOnSound != null && AudioManager.Instance != null)
+                                AudioManager.Instance.PlaySFX(lockOnSound);
                         }
 
                         if (existingTarget.isLocked)
@@ -218,8 +218,8 @@ public class CassidyDeadeye : HeroAbility
             targetsFired++;
         }
 
-        if (fireSound != null)
-            AudioSource.PlayClipAtPoint(fireSound, transform.position);
+        if (fireSound != null && AudioManager.Instance != null)
+            AudioManager.Instance.PlaySFX(fireSound);
 
         if (CameraShake.Instance != null)
         {

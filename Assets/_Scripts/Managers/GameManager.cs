@@ -1,5 +1,6 @@
 using UnityEngine;
 using System;
+using System.Collections;
 
 public class GameManager : MonoBehaviour, IDamageable
 {
@@ -64,6 +65,13 @@ public class GameManager : MonoBehaviour, IDamageable
     public int TotalEnemies => totalEnemies;
     #endregion
 
+    #region Music
+    [Header("Music")]
+    [SerializeField] private AudioClip gameplayMusic;
+    [SerializeField] private bool playMusicOnStart = true;
+    private bool musicStarted = false;
+    #endregion
+
     private void Awake()
     {
         if (Instance == null)
@@ -75,6 +83,56 @@ public class GameManager : MonoBehaviour, IDamageable
         else
         {
             Destroy(gameObject);
+        }
+    }
+
+    private void Start()
+    {
+        if (playMusicOnStart && gameplayMusic != null)
+        {
+            StartCoroutine(StartMusicWhenReady());
+        }
+    }
+
+    private IEnumerator StartMusicWhenReady()
+    {
+        int maxAttempts = 100;
+        int attempts = 0;
+
+        while (AudioManager.Instance == null && attempts < maxAttempts)
+        {
+            attempts++;
+            yield return new WaitForSeconds(0.1f);
+        }
+
+        if (AudioManager.Instance != null && !musicStarted)
+        {
+            AudioManager.Instance.PlayMusic(gameplayMusic);
+            musicStarted = true;
+            Debug.Log("Gameplay music started!");
+        }
+        else
+        {
+            Debug.LogWarning("AudioManager not found after waiting! Make sure AudioManager exists in the scene.");
+        }
+    }
+
+    public void PlayGameplayMusic()
+    {
+        if (gameplayMusic != null && AudioManager.Instance != null && !musicStarted)
+        {
+            AudioManager.Instance.PlayMusic(gameplayMusic);
+            musicStarted = true;
+            Debug.Log("Gameplay music started manually!");
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.StopMusic();
+            musicStarted = false;
         }
     }
 
@@ -118,6 +176,11 @@ public class GameManager : MonoBehaviour, IDamageable
                 Time.timeScale = 1f;
                 Cursor.visible = false;
                 Cursor.lockState = CursorLockMode.Locked;
+
+                if (playMusicOnStart && !musicStarted)
+                {
+                    PlayGameplayMusic();
+                }
                 break;
 
             case GameState.Paused:

@@ -109,8 +109,8 @@ public class CassidyCombatRoll : HeroAbility
         if (rollTrail != null)
             rollTrail.emitting = true;
 
-        if (rollSound != null)
-            AudioSource.PlayClipAtPoint(rollSound, transform.position);
+        if (rollSound != null && AudioManager.Instance != null)
+            AudioManager.Instance.PlaySFX(rollSound);
 
         Vector3 startPosition = transform.position;
         Vector3 targetPosition = CalculateRollTarget(startPosition, rollDirection);

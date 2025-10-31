@@ -78,9 +78,9 @@ public class CassidyMagneticGrenade : HeroAbility
         projectile.Initialize(directDamage, hinderDuration, magneticRadius,
                              explosionEffectPrefab, explosionSound);
 
-        if (throwSound != null)
+        if (throwSound != null && AudioManager.Instance != null)
         {
-            AudioSource.PlayClipAtPoint(throwSound, transform.position);
+            AudioManager.Instance.PlaySFX(throwSound);
         }
 
         Debug.Log("Magnetic Grenade thrown!");
@@ -206,9 +206,9 @@ public class MagneticGrenadeProjectile : MonoBehaviour
             Instantiate(explosionEffectPrefab, transform.position, Quaternion.identity);
         }
 
-        if (explosionSound != null)
+        if (explosionSound != null && AudioManager.Instance != null)
         {
-            AudioSource.PlayClipAtPoint(explosionSound, transform.position);
+            AudioManager.Instance.PlaySFX(explosionSound);
         }
 
         if (CameraShake.Instance != null)

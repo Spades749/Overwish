@@ -61,10 +61,9 @@ MonoBehaviour:
   muzzleFlash: {fileID: 1471924727502248274}
   impactEffectPrefab: {fileID: 8862856126755337062, guid: 712ed85ee30a14f42b6f9f6fce58855f, type: 3}
   bulletTrailPrefab: {fileID: 5573498672231711841, guid: 1aee10389af14904694483cee59016d5, type: 3}
-  primaryFireSound: {fileID: 0}
-  fanFireSound: {fileID: 0}
+  primaryFireSound: {fileID: 8300000, guid: a2ee3eea3ca45fc45b11be98f4539949, type: 3}
+  fanFireSound: {fileID: 8300000, guid: 3181347214b87ce45a66eeaf1fc575aa, type: 3}
   reloadSound: {fileID: 0}
-  audioSource: {fileID: 0}
   primaryCameraShake: 0.05
   fanCameraShake: 0.03
   shakeDuration: 0.08
@@ -5771,7 +5770,7 @@ MonoBehaviour:
   characterController: {fileID: 0}
   rollEffect: {fileID: 0}
   rollTrail: {fileID: 0}
-  rollSound: {fileID: 0}
+  rollSound: {fileID: 8300000, guid: 24304b0256c90ac49984030b663d939c, type: 3}
 --- !u!114 &59976936716645640
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5801,7 +5800,7 @@ MonoBehaviour:
   weapon: {fileID: 0}
   mainCamera: {fileID: 0}
   deadeyeVignette: {fileID: 0}
-  activationSound: {fileID: 0}
+  activationSound: {fileID: 8300000, guid: 5ab529a34f9ebd444a28672a404cc0c0, type: 3}
   fireSound: {fileID: 0}
   lockOnSound: {fileID: 0}
   deadeyeUI: {fileID: 0}
@@ -5828,7 +5827,7 @@ MonoBehaviour:
   grenadePrefab: {fileID: 2934514855744615749, guid: e18237cf4045e084993fa52a0e4d5543, type: 3}
   explosionEffectPrefab: {fileID: 0}
   throwSound: {fileID: 0}
-  explosionSound: {fileID: 0}
+  explosionSound: {fileID: 8300000, guid: ee54e9a782817764881f4a1b82c7bfdb, type: 3}
 --- !u!1 &7341818059099959250
 GameObject:
   m_ObjectHideFlags: 0

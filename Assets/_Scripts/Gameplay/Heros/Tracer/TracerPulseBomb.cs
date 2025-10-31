@@ -180,9 +180,9 @@ public class PulseBombProjectile : MonoBehaviour
             rb.angularVelocity = Vector3.zero;
         }
 
-        if (stickSound != null)
+        if (stickSound != null && AudioManager.Instance != null)
         {
-            AudioSource.PlayClipAtPoint(stickSound, transform.position);
+            AudioManager.Instance.PlaySFX(stickSound);
         }
 
         bool isEnemy = target.GetComponent<IDamageable>() != null || target.CompareTag("Enemy");
@@ -203,9 +203,9 @@ public class PulseBombProjectile : MonoBehaviour
             Instantiate(explosionEffectPrefab, transform.position, Quaternion.identity);
         }
 
-        if (explosionSound != null)
+        if (explosionSound != null && AudioManager.Instance != null)
         {
-            AudioSource.PlayClipAtPoint(explosionSound, transform.position);
+            AudioManager.Instance.PlaySFX(explosionSound);
         }
 
         if (CameraShake.Instance != null)

@@ -95,9 +95,9 @@ public class TracerRecall : HeroAbility
             recallEffect.Play();
         }
 
-        if (recallSound != null)
+        if (recallSound != null && AudioManager.Instance != null)
         {
-            AudioSource.PlayClipAtPoint(recallSound, transform.position);
+            AudioManager.Instance.PlaySFX(recallSound);
         }
     }
 

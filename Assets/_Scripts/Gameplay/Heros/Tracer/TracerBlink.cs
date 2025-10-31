@@ -16,6 +16,7 @@ public class TracerBlink : HeroAbility
     [SerializeField] private ParticleSystem blinkStartEffect;
     [SerializeField] private ParticleSystem blinkEndEffect;
     [SerializeField] private TrailRenderer blinkTrail;
+    [SerializeField] private AudioClip blinkSound;
 
     private int currentCharges;
     private float currentRecoveryCooldown = 0f;
@@ -140,6 +141,11 @@ public class TracerBlink : HeroAbility
 
         if (blinkStartEffect != null)
             blinkStartEffect.Play();
+
+        if (blinkSound != null && AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlaySFX(blinkSound);
+        }
 
         Vector3 targetPosition = CalculateBlinkTarget(startPosition, direction);
 

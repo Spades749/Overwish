@@ -20,7 +20,6 @@ public class TracerPulsePistols : HeroWeapon
     [SerializeField] private GameObject bulletTrailPrefab;
     [SerializeField] private AudioClip fireSound;
     [SerializeField] private AudioClip reloadSound;
-    [SerializeField] private AudioSource audioSource;
 
     [Header("Feedback")]
     [SerializeField] private float fireCameraShake = 0.02f;
@@ -59,15 +58,6 @@ public class TracerPulsePistols : HeroWeapon
         if (cameraRoot == null && mainCamera != null)
         {
             cameraRoot = mainCamera.transform.parent;
-        }
-
-        if (audioSource == null)
-        {
-            audioSource = GetComponent<AudioSource>();
-            if (audioSource == null)
-            {
-                audioSource = gameObject.AddComponent<AudioSource>();
-            }
         }
 
         if (leftMuzzle == null)
@@ -310,9 +300,9 @@ public class TracerPulsePistols : HeroWeapon
         isReloading = true;
         InvokeOnReloadStarted();
 
-        if (reloadSound != null && audioSource != null)
+        if (reloadSound != null && AudioManager.Instance != null)
         {
-            audioSource.PlayOneShot(reloadSound);
+            AudioManager.Instance.PlaySFX(reloadSound);
         }
 
         Invoke(nameof(CompleteReload), reloadTime);
@@ -338,9 +328,9 @@ public class TracerPulsePistols : HeroWeapon
             RightMuzzleFlash.Play();
         }
 
-        if (fireSound != null && audioSource != null)
+        if (fireSound != null && AudioManager.Instance != null)
         {
-            audioSource.PlayOneShot(fireSound);
+            AudioManager.Instance.PlaySFX(fireSound);
         }
     }
 

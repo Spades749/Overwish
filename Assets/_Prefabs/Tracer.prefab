@@ -415,6 +415,7 @@ MonoBehaviour:
   blinkStartEffect: {fileID: 0}
   blinkEndEffect: {fileID: 0}
   blinkTrail: {fileID: 0}
+  blinkSound: {fileID: 8300000, guid: d436d0e35d094034ba56d83a8cac73bd, type: 3}
 --- !u!114 &3384151982870859750
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -436,7 +437,7 @@ MonoBehaviour:
   visualEffect: {fileID: 0}
   weapon: {fileID: 0}
   recallEffect: {fileID: 3104439624843353069, guid: c0dd5342b2cf8e045ac8b4c8f8f4c546, type: 3}
-  recallSound: {fileID: 0}
+  recallSound: {fileID: 8300000, guid: b777ca421bc07894faf82d4c94ae7ebf, type: 3}
 --- !u!114 &9177431218171126932
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -483,8 +484,8 @@ MonoBehaviour:
     m_RotationOrder: 4
   pulseBombPrefab: {fileID: 1143548630940320453, guid: bd2b531abf6c7d84293c1ffa53f521f7, type: 3}
   explosionEffectPrefab: {fileID: 3006945443810463668, guid: cb03e4399d0f4324fac118817c053fc8, type: 3}
-  explosionSound: {fileID: 0}
-  stickSound: {fileID: 0}
+  explosionSound: {fileID: 8300000, guid: 3e3b74cfeaf4e04409a5bb0d7be66334, type: 3}
+  stickSound: {fileID: 8300000, guid: 3e3b74cfeaf4e04409a5bb0d7be66334, type: 3}
   chargeRequired: 100
 --- !u!96 &335148607429844012
 TrailRenderer:
@@ -1042,9 +1043,8 @@ MonoBehaviour:
   RightMuzzleFlash: {fileID: 4531216882941248685}
   impactEffectPrefab: {fileID: 8862856126755337062, guid: 712ed85ee30a14f42b6f9f6fce58855f, type: 3}
   bulletTrailPrefab: {fileID: 5573498672231711841, guid: 1aee10389af14904694483cee59016d5, type: 3}
-  fireSound: {fileID: 0}
+  fireSound: {fileID: 8300000, guid: a45c00568dc0ca14dadfc9c7951ae508, type: 3}
   reloadSound: {fileID: 0}
-  audioSource: {fileID: 0}
   fireCameraShake: 0.02
   fireCameraShakeDuration: 0.05
   cameraRoot: {fileID: 1474993996045743718}

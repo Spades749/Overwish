@@ -18,7 +18,6 @@ public class CassidyPeacekeeper : HeroWeapon
     [SerializeField] private AudioClip primaryFireSound;
     [SerializeField] private AudioClip fanFireSound;
     [SerializeField] private AudioClip reloadSound;
-    [SerializeField] private AudioSource audioSource;
 
     [Header("Feedback")]
     [SerializeField] private float primaryCameraShake = 0.05f;
@@ -55,15 +54,6 @@ public class CassidyPeacekeeper : HeroWeapon
         if (mainCamera == null)
         {
             Debug.LogError("Main Camera not found!");
-        }
-
-        if (audioSource == null)
-        {
-            audioSource = GetComponent<AudioSource>();
-            if (audioSource == null)
-            {
-                audioSource = gameObject.AddComponent<AudioSource>();
-            }
         }
 
         if (muzzle == null)
@@ -339,9 +329,9 @@ public class CassidyPeacekeeper : HeroWeapon
         }
 
         AudioClip soundToPlay = isFan ? fanFireSound : primaryFireSound;
-        if (soundToPlay != null && audioSource != null)
+        if (soundToPlay != null && AudioManager.Instance != null)
         {
-            audioSource.PlayOneShot(soundToPlay);
+            AudioManager.Instance.PlaySFX(soundToPlay);
         }
     }
 
@@ -356,9 +346,9 @@ public class CassidyPeacekeeper : HeroWeapon
         isReloading = true;
         InvokeOnReloadStarted();
 
-        if (reloadSound != null && audioSource != null)
+        if (reloadSound != null && AudioManager.Instance != null)
         {
-            audioSource.PlayOneShot(reloadSound);
+            AudioManager.Instance.PlaySFX(reloadSound);
         }
 
         Invoke(nameof(CompleteReload), reloadTime);

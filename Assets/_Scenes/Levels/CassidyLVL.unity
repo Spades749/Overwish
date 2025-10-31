@@ -1161,8 +1161,8 @@ MonoBehaviour:
   sfxSource: {fileID: 0}
   musicSource: {fileID: 0}
   hitmarkerSource: {fileID: 0}
-  hitmarkerSound: {fileID: 0}
-  headshotSound: {fileID: 0}
+  hitmarkerSound: {fileID: 8300000, guid: c0d5865c8f585214caf84aca517e83ae, type: 3}
+  headshotSound: {fileID: 8300000, guid: 785e95156ed508341827db1702f01551, type: 3}
   killSound: {fileID: 0}
 --- !u!4 &701919475
 Transform:
@@ -1336,6 +1336,8 @@ MonoBehaviour:
   currentLevelName: 
   enemiesKilled: 0
   totalEnemies: 0
+  gameplayMusic: {fileID: 8300000, guid: dbb3047d01583d144a50e692643a7c48, type: 3}
+  playMusicOnStart: 1
 --- !u!4 &999767222
 Transform:
   m_ObjectHideFlags: 0
