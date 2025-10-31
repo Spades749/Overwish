@@ -43,7 +43,10 @@ public class InGameMenu : MonoBehaviour
     {
         if (!IsInGameMenuOpen() && SceneManager.instance != null)
         {
-            SceneManager.instance.CallSceneLoad("InGameMenu", LoadSceneMode.Additive);
+            SceneManager.instance.CallSceneLoad("InGameMenu", UnityEngine.SceneManagement.LoadSceneMode.Additive);
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+            Time.timeScale = 0f;
         }
     }
 
@@ -51,7 +54,37 @@ public class InGameMenu : MonoBehaviour
     {
         if (IsInGameMenuOpen() && SceneManager.instance != null)
         {
+            Time.timeScale = 1f;
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
             SceneManager.instance.CallSceneUnload("InGameMenu");
+        }
+    }
+
+    public void LeaveGame()
+    {
+        Time.timeScale = 1f;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
+        for (int i = 0; i < UnityEngine.SceneManagement.SceneManager.sceneCount; i++)
+        {
+            UnityEngine.SceneManagement.Scene scene = UnityEngine.SceneManagement.SceneManager.GetSceneAt(i);
+            if (scene.name != "MainMenu")
+            {
+                UnityEngine.SceneManagement.SceneManager.UnloadSceneAsync(scene);
+            }
+        }
+
+        if (!UnityEngine.SceneManagement.SceneManager.GetSceneByName("MainMenu").isLoaded)
+        {
+            UnityEngine.SceneManagement.SceneManager.LoadScene("MainMenu");
+        }
+        else
+        {
+            UnityEngine.SceneManagement.SceneManager.SetActiveScene(
+                UnityEngine.SceneManagement.SceneManager.GetSceneByName("MainMenu")
+            );
         }
     }
 }

@@ -43,4 +43,20 @@ public class CallLoadScene : MonoBehaviour
             SceneManager.instance.CallSceneToggle(loadParameters[i].sceneName, loadParameters[i].loadMode);
         }
     }
+
+    public void OnLeaveGame()
+    {
+        Time.timeScale = 1f;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
+        OnUnloadCall();
+        StartCoroutine(LoadMainMenuAfterUnload());
+    }
+
+    private System.Collections.IEnumerator LoadMainMenuAfterUnload()
+    {
+        yield return null;
+        SceneManager.instance.CallSceneLoad("MainMenu", UnityEngine.SceneManagement.LoadSceneMode.Single);
+    }
 }
