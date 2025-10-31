@@ -92,7 +92,6 @@ public class Enemy : MonoBehaviour, IDamageable
             return;
 
         isDead = true;
-        Debug.Log($"{gameObject.name} died!");
 
         if (GameManager.Instance != null)
         {
@@ -100,8 +99,7 @@ public class Enemy : MonoBehaviour, IDamageable
         }
 
         DropLoot();
-        DisableComponents();
-        Destroy(gameObject, 2f);
+        Destroy(gameObject);
     }
 
     private void DisableComponents()
