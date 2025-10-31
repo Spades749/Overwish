@@ -137,11 +137,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   loadParameters:
-  - sceneName: TracerTest
+  - sceneName: TracerLVL
     loadMode: 0
   - sceneName: TracerHUD
     loadMode: 1
-  unloadParameters: []
+  unloadParameters:
+  - MainMenu
 --- !u!224 &87374603 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2461870774344325305, guid: 71bd4dabc3443a84bae028de8c518b1c, type: 3}
@@ -284,7 +285,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 985613588521393299, guid: 71bd4dabc3443a84bae028de8c518b1c, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: OnLoadCall
+      value: OnLoadAndUnloadCall
       objectReference: {fileID: 0}
     - target: {fileID: 985613588521393299, guid: 71bd4dabc3443a84bae028de8c518b1c, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
@@ -576,7 +577,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6388624777876020740, guid: 71bd4dabc3443a84bae028de8c518b1c, type: 3}
       propertyPath: m_text
-      value: Heroes
+      value: Cassidy's lvl
       objectReference: {fileID: 0}
     - target: {fileID: 6388624777876020740, guid: 71bd4dabc3443a84bae028de8c518b1c, type: 3}
       propertyPath: m_fontSize
@@ -656,9 +657,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   loadParameters:
-  - sceneName: DemoScene
+  - sceneName: CassidyLVL
     loadMode: 0
-  - sceneName: TracerHUD
+  - sceneName: CassidyHUD
     loadMode: 1
   unloadParameters:
   - MainMenu
@@ -1590,7 +1591,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6388624777876020740, guid: 71bd4dabc3443a84bae028de8c518b1c, type: 3}
       propertyPath: m_text
-      value: Battle Pass
+      value: Options
       objectReference: {fileID: 0}
     - target: {fileID: 6388624777876020740, guid: 71bd4dabc3443a84bae028de8c518b1c, type: 3}
       propertyPath: m_fontSize
@@ -1944,7 +1945,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6388624777876020740, guid: 71bd4dabc3443a84bae028de8c518b1c, type: 3}
       propertyPath: m_text
-      value: Shop
+      value: Dash training
       objectReference: {fileID: 0}
     - target: {fileID: 6388624777876020740, guid: 71bd4dabc3443a84bae028de8c518b1c, type: 3}
       propertyPath: m_fontSize
@@ -2020,9 +2021,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   loadParameters:
-  - sceneName: CassidyTest
+  - sceneName: DashLVL
     loadMode: 0
-  - sceneName: CassidyHUD
+  - sceneName: TracerHUD
     loadMode: 1
   unloadParameters:
   - MainMenu
