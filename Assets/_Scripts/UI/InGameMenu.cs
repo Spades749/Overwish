@@ -1,11 +1,12 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class InGameMenu : MonoBehaviour
 {
     private static float lastToggleTime = 0f;
-    private static float toggleCooldown = 0.3f; // 300ms
+    private static float toggleCooldown = 0.3f;
 
     private void Update()
     {
@@ -13,10 +14,10 @@ public class InGameMenu : MonoBehaviour
 
         if (Keyboard.current.escapeKey.wasPressedThisFrame)
         {
-            if (Time.time - lastToggleTime > toggleCooldown)
+            if (Time.unscaledTime - lastToggleTime > toggleCooldown)
             {
                 ToggleInGameMenu();
-                lastToggleTime = Time.time;
+                lastToggleTime = Time.unscaledTime;
             }
         }
     }
@@ -43,48 +44,79 @@ public class InGameMenu : MonoBehaviour
     {
         if (!IsInGameMenuOpen() && SceneManager.instance != null)
         {
-            SceneManager.instance.CallSceneLoad("InGameMenu", UnityEngine.SceneManagement.LoadSceneMode.Additive);
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
-            Time.timeScale = 0f;
+            StartCoroutine(LoadInGameMenuCoroutine());
+        }
+    }
+
+    private IEnumerator LoadInGameMenuCoroutine()
+    {
+        AsyncOperation loadOperation = UnityEngine.SceneManagement.SceneManager.LoadSceneAsync("InGameMenu", LoadSceneMode.Additive);
+
+        yield return loadOperation;
+
+        Time.timeScale = 0f;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
+        Canvas[] canvases = FindObjectsOfType<Canvas>();
+        foreach (Canvas canvas in canvases)
+        {
+            if (canvas.gameObject.scene.name == "InGameMenu")
+            {
+                canvas.sortingOrder = 100;
+            }
         }
     }
 
     public void CloseInGameMenu()
     {
-        if (IsInGameMenuOpen() && SceneManager.instance != null)
+        if (IsInGameMenuOpen())
         {
             Time.timeScale = 1f;
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
-            SceneManager.instance.CallSceneUnload("InGameMenu");
+
+            if (SceneManager.instance != null)
+            {
+                SceneManager.instance.CallSceneUnload("InGameMenu");
+            }
+        }
+    }
+
+    public void OpenOptions()
+    {
+        Debug.Log("OpenOptions called");
+
+        if (SceneManager.instance != null)
+        {
+            UnityEngine.SceneManagement.SceneManager.LoadSceneAsync("_Scenes/UI/OptionsScene", LoadSceneMode.Additive);
+
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+
+            Debug.Log("OptionsScene loading started");
         }
     }
 
     public void LeaveGame()
     {
+        Debug.Log("=== LEAVE GAME CALLED ===");
+
         Time.timeScale = 1f;
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
-        for (int i = 0; i < UnityEngine.SceneManagement.SceneManager.sceneCount; i++)
-        {
-            UnityEngine.SceneManagement.Scene scene = UnityEngine.SceneManagement.SceneManager.GetSceneAt(i);
-            if (scene.name != "MainMenu")
-            {
-                UnityEngine.SceneManagement.SceneManager.UnloadSceneAsync(scene);
-            }
-        }
+        Debug.Log("Cursor and TimeScale reset");
 
-        if (!UnityEngine.SceneManagement.SceneManager.GetSceneByName("MainMenu").isLoaded)
+        try
         {
-            UnityEngine.SceneManagement.SceneManager.LoadScene("MainMenu");
+            Debug.Log("Attempting to load scene: Scenes/Menu/MainMenu");
+            UnityEngine.SceneManagement.SceneManager.LoadScene("_Scenes/Menu/MainMenu");
+            Debug.Log("LoadScene called successfully");
         }
-        else
+        catch (System.Exception e)
         {
-            UnityEngine.SceneManagement.SceneManager.SetActiveScene(
-                UnityEngine.SceneManagement.SceneManager.GetSceneByName("MainMenu")
-            );
+            Debug.LogError("Error loading scene: " + e.Message);
         }
     }
 }

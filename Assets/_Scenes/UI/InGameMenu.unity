@@ -371,18 +371,18 @@ PrefabInstance:
     - target: {fileID: 985613588521393299, guid: 71bd4dabc3443a84bae028de8c518b1c, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 874179127}
+      objectReference: {fileID: 1655384551}
     - target: {fileID: 985613588521393299, guid: 71bd4dabc3443a84bae028de8c518b1c, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 985613588521393299, guid: 71bd4dabc3443a84bae028de8c518b1c, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: OnLeaveGame
+      value: LeaveGame
       objectReference: {fileID: 0}
     - target: {fileID: 985613588521393299, guid: 71bd4dabc3443a84bae028de8c518b1c, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: CallLoadScene, Assembly-CSharp
+      value: InGameMenu, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 985613588521393299, guid: 71bd4dabc3443a84bae028de8c518b1c, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -563,14 +563,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 874179126}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 16dbd2d3c418ff34eb48e4f6c979a62c, type: 3}
+  m_Script: {fileID: 11500000, guid: 0dd06bf98fc011243ad43120597d249e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  loadParameters:
-  - sceneName: MainMenu
-    loadMode: 0
-  unloadParameters:
-  - InGameMenu
 --- !u!1 &955590681
 GameObject:
   m_ObjectHideFlags: 0
@@ -662,18 +657,18 @@ PrefabInstance:
     - target: {fileID: 985613588521393299, guid: 71bd4dabc3443a84bae028de8c518b1c, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1282469742}
+      objectReference: {fileID: 1655384551}
     - target: {fileID: 985613588521393299, guid: 71bd4dabc3443a84bae028de8c518b1c, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 985613588521393299, guid: 71bd4dabc3443a84bae028de8c518b1c, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: OnLoadCall
+      value: OpenOptions
       objectReference: {fileID: 0}
     - target: {fileID: 985613588521393299, guid: 71bd4dabc3443a84bae028de8c518b1c, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: CallLoadScene, Assembly-CSharp
+      value: InGameMenu, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 985613588521393299, guid: 71bd4dabc3443a84bae028de8c518b1c, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -854,13 +849,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1282469741}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 16dbd2d3c418ff34eb48e4f6c979a62c, type: 3}
+  m_Script: {fileID: 11500000, guid: 1e37fe01662438f4da7676d48c52665a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  loadParameters:
-  - sceneName: OptionsScene
-    loadMode: 1
-  unloadParameters: []
 --- !u!1001 &1357366045
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1199,6 +1190,7 @@ GameObject:
   - component: {fileID: 1757728940}
   - component: {fileID: 1757728939}
   - component: {fileID: 1757728938}
+  - component: {fileID: 1757728942}
   m_Layer: 5
   m_Name: InGameMenu
   m_TagString: Untagged
@@ -1291,6 +1283,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &1757728942
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1757728937}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c34457525a9bdf94d8263d2c7a523639, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &2030801209
 PrefabInstance:
   m_ObjectHideFlags: 0
